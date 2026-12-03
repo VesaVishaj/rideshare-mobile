@@ -43,9 +43,9 @@ export default function Vendtakimi({ initial = "Biblioteka" }: { initial?: strin
         setLocationState("success");
       },
       (positionError) => {
-        setLocationState(positionError.code === positionError.PERMISSION_DENIED
+        setLocationState(positionError.code === 1
           ? "denied"
-          : positionError.code === positionError.TIMEOUT ? "timeout" : "unavailable");
+          : positionError.code === 3 ? "timeout" : "unavailable");
       },
       { timeout: 10000, enableHighAccuracy: false },
     );
